@@ -11,6 +11,9 @@ import = [
 opacity = 1 # 0.96
 dynamic_padding = false
 
+# [colors.primary]
+# background = '0x1C1C1C'
+# foreground = '0xF5F3ED'
 
 [colors.cursor]
 cursor = "#EC5D2A"
@@ -19,9 +22,9 @@ cursor = "#EC5D2A"
 # normal = { family = "comic code" }
 # normal = { family = "courier prime code" }
 # normal = { family = "new computer modern mono 10" }
-# normal = { family = "Monocraft" }
+normal = { family = "Monocraft" }
 # normal = { family = "iosevkaterm" }
-normal = { family = "courier prime" }
+# normal = { family = "courier prime" }
 size = 20
 
 [keyboard]

@@ -1,5 +1,5 @@
 set clipboard+=unnamedplus
-set nu
+" set nu
 
 set history=1000
 
@@ -11,15 +11,15 @@ set cc=72,80,90,110
 set list
 let &listchars='tab:> ,trail:*,space:·,nbsp:⍽'
 
-set scrolloff=10
+set scrolloff=3
 
 set ignorecase
 
 set ttimeout
 set ttimeoutlen=25
 
-colorscheme retrobox
-set background=dark
+" colorscheme retrobox
+" set background=dark
 
 nnoremap ! :!
 vnoremap ! :!

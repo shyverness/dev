@@ -1,4 +1,5 @@
 filetype plugin off
+filetype on
 
 
 let mapleader = " "
@@ -20,14 +21,14 @@ augroup filetype_keymaps
 	autocmd FileType vimwiki nnoremap <buffer> <leader>bl :VimwikiBacklinks<CR>
 augroup END
 
-set comments=""
 set cmdheight=1
+set comments=""
 set conceallevel=0
 set encoding=utf-8
 set fileencoding=utf-8
 set formatoptions=tcroqn
 set guicursor=a:block-Cursor,i:ver30-iCursor,r-cr:hor20-Cursor
-set mouse=nv
+set mouse=
 set switchbuf=usetab
 set wildignorecase
 
@@ -38,15 +39,15 @@ syntax on
 
 set termguicolors
 
-" set background=dark
-" colorscheme gruber-darker
+set background=dark
+colorscheme gruber-darker
 
-set background=light
-colorscheme catppuccin
+" set background=light
+" colorscheme catppuccin
 
 " highlight Cursor guifg=#000000 guibg=#ec5d2a
 
-set number
+" set number
 " set relativenumber
 
 set tabstop=8
@@ -55,11 +56,21 @@ set nosmartindent
 set noexpandtab
 set autoindent
 
-augroup filetype_settings
+augroup filetype_indent
   autocmd!
   autocmd FileType text    set noautoindent
   autocmd FileType mail    set noautoindent
   autocmd FileType vimwiki set noautoindent
+augroup END
+
+augroup filetype_code
+  autocmd!
+  autocmd FileType c      set tw=0
+  autocmd FileType c      set cc=0
+  autocmd FileType html   set tw=0
+  autocmd FileType html   set cc=0
+  autocmd FileType python set tw=0
+  autocmd FileType python set tw=0
 augroup END
 
 
@@ -72,7 +83,7 @@ set nobackup
 set hlsearch
 set incsearch
 
-set scrolloff=3
+set scrolloff=2
 set isfname+=@-@
 set signcolumn=no
 set foldmethod=marker
@@ -83,7 +94,8 @@ set colorcolumn=72,80,120,180
 set textwidth=72
 
 set list
-let &listchars='tab:> ,trail:*,space:·,nbsp:⍽'
+"let &listchars='tab:> ,trail:*,space:·,nbsp:⍽'
+let &listchars='tab:> ,trail: ,space: ,nbsp:⍽,eol: '
 
 highlight default Nbsp guibg=#666666 guifg=#ffffff
 
@@ -136,4 +148,3 @@ function! OpenPDF()
   let l:pdf = expand('%:p:r') . '.pdf'
   call job_start(['zathura', l:pdf], {'stoponexit': ''})
 endfunction
-
