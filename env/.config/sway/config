@@ -62,6 +62,7 @@ bindsym $mod+Escape		exec hyprlock
 bindsym $mod+F8			exit
 bindsym $mod+F9			exec ~/.config/sway/logout.sh
 bindsym $mod+v			floating toggle
+bindsym $mod+Shift+v		focus parent
 bindsym $mod+space		focus mode_toggle
 bindsym $mod+Shift+space	sticky toggle
 bindsym $mod+f			fullscreen
@@ -75,9 +76,8 @@ bindsym $mod+u			split vertical
 
 # Apps/Scripts
 bindsym $mod+Ctrl+v		exec cliphist list | rofi -dmenu -p "Clipboard" | cliphist decode | wl-copy
-bindsym $mod+q			exec helium-browser
-bindsym $mod+Return		exec alacritty
-bindsym $mod+Shift+Return	exec foot
+bindsym $mod+q			exec qutebrowser
+bindsym $mod+Return		exec foot
 bindsym $mod+w			exec librewolf
 bindsym $mod+Shift+w		exec thunderbird
 bindsym $mod+r			exec rofi -show drun -no-fixed-num-lines
@@ -151,10 +151,10 @@ bindsym $mod+Right		move right 10px
 bindsym $mod+Up			move up    10px
 bindsym $mod+Down		move down  10px
 
-bindsym $mod+Shift+l		resize shrink width  20 px
-bindsym $mod+Shift+u		resize grow   width  20 px
-bindsym $mod+Shift+k		resize shrink height 20 px
-bindsym $mod+Shift+m		resize grow   height 20 px
+bindsym $mod+Shift+l		resize shrink right  20 px
+bindsym $mod+Shift+u		resize grow   right  20 px
+bindsym $mod+Shift+k		resize shrink down   40 px
+bindsym $mod+Shift+m		resize grow   down   40 px
 
 bindsym $mod+button1 move
 bindsym $mod+button3 resize
@@ -202,6 +202,7 @@ assign [app_id="org.mozilla.Thunderbird"]     9
 assign [app_id="vesktop"]                     9
 
 for_window [title="^Picture-in-Picture$"] move container to workspace number 10
+for_window [title="^Incrustation vidéo$"] move container to workspace number 10
 
 # Workspace settings
 workspace 1   output HDMI-A-1

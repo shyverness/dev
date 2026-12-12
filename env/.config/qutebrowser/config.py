@@ -15,7 +15,7 @@ c.tabs.position = "left"
 # c.url.start_pages = ""
 # c.url.default_page = ""
 
-c.tabs.title.format = "{audio}{current_title}"
+c.tabs.title.format = "{current_title}"
 c.fonts.web.size.default = 20
 
 c.url.searchengines = {
@@ -51,10 +51,11 @@ config.bind('gK', 'tab-move -')
 config.bind('gm', 'tab-move')
 
 # dark mode setup
-c.colors.webpage.darkmode.enabled = True
+c.colors.webpage.darkmode.enabled = False
 c.colors.webpage.darkmode.algorithm = 'lightness-cielab'
 c.colors.webpage.darkmode.policy.images = 'never'
 config.set('colors.webpage.darkmode.enabled', False, 'file://*')
+config.set('content.headers.user_agent', "Mozilla/5.0 ({os_info}; rv:131.0) Gecko/20100101 Firefox/131.0", "https://accounts.google.com/*")
 
 # styles, cosmetics
 # c.content.user_stylesheets = ["~/.config/qutebrowser/styles/youtube-tweaks.css"]
@@ -64,12 +65,13 @@ c.tabs.indicator.width = 0 # no tab indicators
 c.tabs.width = '7%'
 
 # fonts
-c.fonts.default_family = ['comic code light']
+c.fonts.default_family = ['iosevkaterm']
 c.fonts.default_size = '18pt'
 c.fonts.web.family.fixed = 'monospace'
 c.fonts.web.family.sans_serif = 'monospace'
 c.fonts.web.family.serif = 'monospace'
 c.fonts.web.family.standard = 'monospace'
+c.content.user_stylesheets = ["~/.config/qutebrowser/font.css"]
 
 # privacy - adjust these settings based on your preference
 # config.set("completion.cmd_history_max_items", 0)
@@ -80,7 +82,7 @@ config.set("content.geolocation", False)
 config.set("content.webrtc_ip_handling_policy", "default-public-interface-only")
 # config.set("content.cookies.accept", "never")
 config.set("content.cookies.store", True)
-# config.set("content.javascript.enabled", False) # tsh keybind to toggle
+config.set("content.javascript.enabled", False) # tsh keybind to toggle
 
 # Adblocking info -->
 # For yt ads: place the greasemonkey script yt-ads.js in your greasemonkey folder (~/.config/qutebrowser/greasemonkey).
@@ -89,7 +91,7 @@ config.set("content.cookies.store", True)
 # You can also watch yt vids directly in mpv, see qutebrowser FAQ for how to do that.
 # If you want additional blocklists, you can get the python-adblock package, or you can uncomment the ublock lists here.
 c.content.blocking.enabled = True
-# c.content.blocking.method = 'adblock' # uncomment this if you install python-adblock
+c.content.blocking.method = 'adblock' # uncomment this if you install python-adblock
 # c.content.blocking.adblock.lists = [
 #         "https://github.com/uBlockOrigin/uAssets/raw/master/filters/legacy.txt",
 #         "https://github.com/uBlockOrigin/uAssets/raw/master/filters/filters.txt",

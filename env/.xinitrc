@@ -1,7 +1,7 @@
 export XMODIFIERS="@im=fcitx"
 export GTK_IM_MODULE=fcitx
 export QT_IM_MODULE=fcitx
-pgrep -x fcitx5 > /dev/null || fcitx5 -d &
+# pgrep -x fcitx5 > /dev/null || fcitx5 -d &
 
 
 ~/.config/i3/xrandr.sh &
@@ -30,4 +30,4 @@ sleep 1
 
 nitrogen --restore
 
-exec dbus-run-session i3wm
+exec dbus-run-session dwm

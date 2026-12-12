@@ -2,8 +2,8 @@
 
 dir=$(
   {
-    fd . ~/Desktop/
-    fd . ~/.config ~/Downloads
+    fd . ~/Desktop/ -td
+    fd . ~/.config ~/Downloads -td
   } | fzf --preview 'tree -L2 {}') || exit
 
 [[ -n "$dir" ]] || exit

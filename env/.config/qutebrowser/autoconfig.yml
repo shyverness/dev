@@ -11,3 +11,7 @@ settings:
   content.headers.user_agent:
     https://accounts.google.com/*: Mozilla/5.0 ({os_info}; rv:131.0) Gecko/20100101
       Firefox/131.0
+  content.javascript.clipboard:
+    https://typst.app: access-paste
+  content.notifications.enabled:
+    https://www.youtube.com: false

@@ -6,10 +6,10 @@ set history=1000
 set hlsearch
 set incsearch
 
-set cc=72,80,90,110
+" set cc=72,80,90,110
 
-set list
-let &listchars='tab:> ,trail:*,space:·,nbsp:⍽'
+" set list
+" let &listchars='tab:> ,trail:*,space:·,nbsp:⍽'
 
 set scrolloff=3
 

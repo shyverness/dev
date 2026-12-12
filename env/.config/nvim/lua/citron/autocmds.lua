@@ -11,16 +11,16 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 	end,
 })
 
-vim.api.nvim_create_autocmd('TextYankPost', {
-	group = augroup('HighlightYank', {}),
-	pattern = '*',
-	callback = function()
-		vim.hl.hl_op({
-			higroup = 'IncSearch',
-			timeout = 60,
-		})
-	end,
-})
+-- vim.api.nvim_create_autocmd('TextYankPost', {
+--	group = augroup('HighlightYank', {}),
+--	pattern = '*',
+--	callback = function()
+--		vim.hl.hl_op({
+--			higroup = 'IncSearch',
+--			timeout = 60,
+--		})
+--	end,
+--})
 
 autocmd("BufReadCmd", {
 	pattern = { "*.jpg", "*.png", "*.jpeg", "*.webp" },

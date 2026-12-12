@@ -95,10 +95,36 @@ end
 -- 	end
 -- end
 
-vim.opt.background = "dark"
-vim.cmd [[colorscheme gruber-darker]]
-fix_visual()
-unset_under()
+
+local function first()
+	vim.o.background = "light"
+	vim.cmd.colorscheme("rose-pine-dawn")
+	fix_visual()
+	unset_under()
+end
+local function second()
+	vim.o.background = "dark"
+	vim.cmd.colorscheme("gruber-darker")
+	fix_visual()
+	unset_under()
+	vim.cmd.highlight({ "Normal", "ctermbg=NONE", "guibg=NONE" })
+	vim.cmd.highlight({ "NonText", "ctermbg=NONE", "guibg=NONE" })
+end
+local function set_time_based_options()
+	print("here")
+	local time = os.date("*t")
+	local minutes = time.hour * 60 + time.min
+
+	if 9 * 60 <= minutes and minutes < 17 * 60 then
+		first()
+	else
+		second()
+	end
+end
+
+-- set_time_based_options()
+second()
+
 
 ---@class ColorEntry
 ---@field name string

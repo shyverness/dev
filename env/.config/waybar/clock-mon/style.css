@@ -1,0 +1,41 @@
+@import "../../../.colors.css";
+@import "../colors.css";
+
+* {
+	border: none;
+	font-family: "Yu Mincho";
+	font-size: 12pt;
+	background: transparent;
+	margin: 0px;
+	padding: 0px;
+}
+
+window#waybar {
+	color: #dcecff;
+	background: transparent;
+}
+
+.modules-right {
+	border-radius: 0px;
+	background: #101c2c;
+}
+
+tooltip {
+	color: #dcecff;
+	background: #101c2c;
+	text-shadow: none;
+}
+
+tooltip * {
+	color: #dcecff;
+	text-shadow: none;
+}
+
+#clock {
+	font-weight: 600;
+	color: #a6efff;
+}
+
+#tray menu {
+	background-color: #101c2c;
+}

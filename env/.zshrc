@@ -101,3 +101,5 @@ for key in ~/.ssh/id_ed25519 ~/.ssh/id_rsa; do
   fi
 done
 setopt no_beep
+
+ls

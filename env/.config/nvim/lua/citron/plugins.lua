@@ -11,7 +11,7 @@ vim.pack.add {
 	{ src = "https://github.com/L3MON4D3/LuaSnip" },
 	-- { src = "https://github.com/lewis6991/gitsigns.nvim" },
 	-- { src = "https://github.com/MunifTanjim/nui.nvim" },
-	-- { src = "https://github.com/neovim/nvim-lspconfig" },
+	{ src = "https://github.com/neovim/nvim-lspconfig" },
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/nvim-mini/mini.extra" },
 	{ src = "https://github.com/nvim-mini/mini.nvim" },

@@ -13,13 +13,24 @@ let g:vimwiki_smartCR = 0
 let g:vimwiki_key_mappings = { 'all_maps': 0 }
 let g:vimwiki_key_mappings = { 'all_maps': 0 }
 
-augroup filetype_keymaps
+
+" Plugins that i unfortunately have to use...
+""
+
+augroup filetype_vimwiki
 	autocmd!
 	autocmd FileType vimwiki source ~/.vim/pack/plugins/start/vimwiki/ftplugin/vimwiki.vim
 	autocmd FileType vimwiki nnoremap <buffer> <leader>l :VimwikiFollowLink<CR>
 	autocmd FileType vimwiki nnoremap <buffer> <leader>sl :VimwikiSplitLink<CR>
 	autocmd FileType vimwiki nnoremap <buffer> <leader>bl :VimwikiBacklinks<CR>
 augroup END
+
+augroup filetype_lean
+	autocmd!
+	autocmd FileType lean source ~/.vim/pack/plugins/start/vim-lean/ftplugin/lean.vim
+	autocmd FileType lean let g:lean_auto_replace = 1
+augroup END
+
 
 set cmdheight=1
 set comments=""
@@ -28,7 +39,7 @@ set encoding=utf-8
 set fileencoding=utf-8
 set formatoptions=tcroqn
 set guicursor=a:block-Cursor,i:ver30-iCursor,r-cr:hor20-Cursor
-set mouse=
+set mouse=a
 set switchbuf=usetab
 set wildignorecase
 
@@ -39,16 +50,22 @@ syntax on
 
 set termguicolors
 
-set background=dark
-colorscheme gruber-darker
+function! SetTimeBasedOptions()
+	let minutes = str2nr(strftime('%H')) * 60 + str2nr(strftime('%M'))
 
-" set background=light
-" colorscheme catppuccin
+	" 09:00–17:00 (end time excluded)
+	if 9 * 60 <= minutes  && minutes < 17 * 60
+		set background=light
+		colorscheme zellner
+	else
+		set background=dark
+		colorscheme gruber-darker
+		highlight Normal ctermbg=NONE guibg=NONE
+		highlight NonText ctermbg=NONE guibg=NONE
+	endif
+endfunction
 
-" highlight Cursor guifg=#000000 guibg=#ec5d2a
-
-" set number
-" set relativenumber
+call SetTimeBasedOptions()
 
 set tabstop=8
 set shiftwidth=8
@@ -65,6 +82,8 @@ augroup END
 
 augroup filetype_code
   autocmd!
+  autocmd FileType odin   set tw=0
+  autocmd FileType odin   set cc=0
   autocmd FileType c      set tw=0
   autocmd FileType c      set cc=0
   autocmd FileType html   set tw=0
@@ -73,6 +92,14 @@ augroup filetype_code
   autocmd FileType python set tw=0
 augroup END
 
+let g:fzf_vim = {}
+" This is the default option:
+"   - Preview window on the right with 50% width
+"   - CTRL-/ will toggle preview window.
+" - Note that this array is passed as arguments to fzf#vim#with_preview function.
+" - To learn more about preview window options, see `--preview-window` section of `man fzf`.
+let g:fzf_vim.preview_window = ['right,50%', 'ctrl-/']
+let g:fzf_layout = { 'down': '60%' }
 
 set nowrap
 let &showbreak = '\-'
@@ -95,7 +122,7 @@ set textwidth=72
 
 set list
 "let &listchars='tab:> ,trail:*,space:·,nbsp:⍽'
-let &listchars='tab:> ,trail: ,space: ,nbsp:⍽,eol: '
+let &listchars='tab:> ,trail: ,lead:·,space: ,nbsp:⍽,eol: '
 
 highlight default Nbsp guibg=#666666 guifg=#ffffff
 
@@ -148,3 +175,5 @@ function! OpenPDF()
   let l:pdf = expand('%:p:r') . '.pdf'
   call job_start(['zathura', l:pdf], {'stoponexit': ''})
 endfunction
+
+

@@ -20,3 +20,5 @@ else
             --scale 0.6x0.6 \
             --pos 0x0
 fi
+
+
