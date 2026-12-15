@@ -1,3 +1,4 @@
+export KEYTIMEOUT=0
 export ZSH="$HOME/.oh-my-zsh"
 
 export GPG_TTY=$(tty)
@@ -71,7 +72,6 @@ compdef _sessions tmux-goway
 ZVM_CURSOR_STYLE_ENABLED=false
 # printf '\e[6 q'
 
-[ -f "/home/fuyu147/.ghcup/env" ] && . "/home/fuyu147/.ghcup/env" # ghcup-env
 [[ ! -r '/home/fuyu147/.opam/opam-init/init.zsh' ]] || source '/home/fuyu147/.opam/opam-init/init.zsh' > /dev/null 2> /dev/null
 
 # >>> juliaup initialize >>>
@@ -103,3 +103,5 @@ done
 setopt no_beep
 
 ls
+
+[ -f "/home/hiver/.ghcup/env" ] && . "/home/hiver/.ghcup/env" # ghcup-env

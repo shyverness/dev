@@ -36,7 +36,7 @@ vim.opt.switchbuf        = 'usetab'
 vim.opt.nu               = true
 -- vim.opt.rnu = true
 
-local width        = 8
+local width              = 8
 vim.opt.autoindent       = true
 vim.opt.expandtab        = false
 vim.opt.indentexpr       = ""

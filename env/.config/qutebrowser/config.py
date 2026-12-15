@@ -8,9 +8,17 @@ c.qt.args = [
     "disable-gpu-compositing",
 ]
 
-# c.statusbar.show = "always"
-c.tabs.show = "multiple"
-c.tabs.position = "left"
+# Choose and order the widgets shown
+c.statusbar.widgets = [
+	'history', 'keypress', 'url', 'tabs', 'progress', 'clock'
+]
+
+# Place it at the top and show it only outside normal mode
+c.statusbar.position = 'top'
+
+# c.tabs.show = "multiple"
+c.tabs.show = "always"
+c.tabs.position = "bottom"
 
 # c.url.start_pages = ""
 # c.url.default_page = ""

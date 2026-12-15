@@ -12,6 +12,7 @@ vim.pack.add {
 	{ src = "https://github.com/mason-org/mason.nvim" },
 	{ src = "https://github.com/hrsh7th/cmp-cmdline", },
 	{ src = "https://github.com/hrsh7th/nvim-cmp", },
+	{ src = "https://github.com/MrcJkb/haskell-tools.nvim", },
 }
 
 require("mason").setup({})
@@ -51,8 +52,8 @@ vim.lsp.enable({
 	-- "csharp_ls",
 	-- "css-lsp",
 	"gopls",
-	-- "haskell-language-server",
-	-- "ionide",
+	"hls",
+	"fsautocomplete",
 	"lua_ls",
 	-- "ocamllsp",
 	"ols",

@@ -37,6 +37,7 @@ set comments=""
 set conceallevel=0
 set encoding=utf-8
 set fileencoding=utf-8
+set formatlistpat=^\\s*\\d\\+[.)]\\s\\+
 set formatoptions=tcroqn
 set guicursor=a:block-Cursor,i:ver30-iCursor,r-cr:hor20-Cursor
 set mouse=a
@@ -44,28 +45,32 @@ set switchbuf=usetab
 set wildignorecase
 
 set ttimeout
-set ttimeoutlen=25
+set ttimeoutlen=0
 
 syntax on
 
 set termguicolors
 
-function! SetTimeBasedOptions()
-	let minutes = str2nr(strftime('%H')) * 60 + str2nr(strftime('%M'))
+" function! SetTimeBasedOptions()
+" 	let minutes = str2nr(strftime('%H')) * 60 + str2nr(strftime('%M'))
+"
+" 	" 09:00–17:00 (end time excluded)
+" 	if 9 * 60 <= minutes  && minutes < 17 * 60
+" 		set background=light
+" 		colorscheme zellner
+" 	else
+" 		set background=dark
+" 		colorscheme gruber-darker
+" 		highlight Normal ctermbg=NONE guibg=NONE
+" 		highlight NonText ctermbg=NONE guibg=NONE
+" 	endif
+" endfunction
+" call SetTimeBasedOptions()
+set background=dark
+colorscheme gruber-darker
+highlight Normal ctermbg=NONE guibg=NONE
+highlight NonText ctermbg=NONE guibg=NONE
 
-	" 09:00–17:00 (end time excluded)
-	if 9 * 60 <= minutes  && minutes < 17 * 60
-		set background=light
-		colorscheme zellner
-	else
-		set background=dark
-		colorscheme gruber-darker
-		highlight Normal ctermbg=NONE guibg=NONE
-		highlight NonText ctermbg=NONE guibg=NONE
-	endif
-endfunction
-
-call SetTimeBasedOptions()
 
 set tabstop=8
 set shiftwidth=8
@@ -81,15 +86,15 @@ augroup filetype_indent
 augroup END
 
 augroup filetype_code
-  autocmd!
-  autocmd FileType odin   set tw=0
-  autocmd FileType odin   set cc=0
-  autocmd FileType c      set tw=0
-  autocmd FileType c      set cc=0
-  autocmd FileType html   set tw=0
-  autocmd FileType html   set cc=0
-  autocmd FileType python set tw=0
-  autocmd FileType python set tw=0
+	autocmd!
+	autocmd FileType odin   set tw=0
+	autocmd FileType odin   set cc=0
+	autocmd FileType c      set tw=0
+	autocmd FileType c      set cc=0
+	autocmd FileType html   set tw=0
+	autocmd FileType html   set cc=0
+	autocmd FileType python set tw=0
+	autocmd FileType python set tw=0
 augroup END
 
 let g:fzf_vim = {}
