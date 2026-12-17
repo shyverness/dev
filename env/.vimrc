@@ -66,11 +66,14 @@ set termguicolors
 " 	endif
 " endfunction
 " call SetTimeBasedOptions()
-set background=dark
-colorscheme gruber-darker
-highlight Normal ctermbg=NONE guibg=NONE
-highlight NonText ctermbg=NONE guibg=NONE
 
+" set background=dark
+" colorscheme gruber-darker
+" highlight Normal ctermbg=NONE guibg=NONE
+" highlight NonText ctermbg=NONE guibg=NONE
+
+set background=light
+colorscheme zellner
 
 set tabstop=8
 set shiftwidth=8

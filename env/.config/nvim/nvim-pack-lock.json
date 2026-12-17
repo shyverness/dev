@@ -33,11 +33,11 @@
       "src": "https://github.com/saadparwaiz1/cmp_luasnip"
     },
     "fzf": {
-      "rev": "9fe00e0d787d792deabfc246bb9b8a6aa94f8c04",
+      "rev": "96b2a98076a60bfd837fff21ffa57ca4c671c3ef",
       "src": "https://github.com/junegunn/fzf"
     },
     "fzf-lua": {
-      "rev": "95fc5ce26f6be47d54817574589f91c3306dbbe2",
+      "rev": "eabc3960f3b6748f4d799ab7d5774538b5150f4c",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "fzf.vim": {
@@ -65,7 +65,7 @@
       "src": "https://github.com/nvim-mini/mini.extra"
     },
     "mini.nvim": {
-      "rev": "074335cd1d1877d67b4458c3b6a149bb606bfe75",
+      "rev": "40384662369322a4f7dfa9323f91e8b0b17b33f0",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "mini.trailspace": {
@@ -77,7 +77,7 @@
       "src": "https://github.com/hrsh7th/nvim-cmp"
     },
     "nvim-lspconfig": {
-      "rev": "6b6f65de414c5e5962ce4f68e2a73bb4affcf334",
+      "rev": "e9e80b9682822afeadcc25d4aa44b574bddcf975",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "oil.nvim": {
