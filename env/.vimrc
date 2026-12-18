@@ -73,7 +73,7 @@ set termguicolors
 " highlight NonText ctermbg=NONE guibg=NONE
 
 set background=light
-colorscheme zellner
+colorscheme quiet
 
 set tabstop=8
 set shiftwidth=8
